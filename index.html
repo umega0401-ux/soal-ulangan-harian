@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ulangan Harian Penjumlahan Kelas 2</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:#2d2a5a;background:linear-gradient(180deg,#d6f0ff,#fff6d6) fixed;user-select:none;-webkit-user-select:none}
+#app{max-width:860px;margin:0 auto;padding:12px}
+.card{background:#fff;border:4px solid #ffcf4a;border-radius:24px;padding:18px;margin:10px 0;box-shadow:0 6px 0 #e0a92a}
+h1{margin:4px 0;font-size:clamp(26px,5.5vw,42px);color:#e8456f;text-align:center}
+h2{margin:6px 0;font-size:clamp(20px,4vw,28px);color:#5b3fd8}
+.c{text-align:center}.sub{font-size:clamp(15px,2.8vw,19px);color:#2a8f5c;font-weight:bold}
+label{display:block;font-weight:bold;margin:12px 0 4px;font-size:18px}
+input{font:inherit;font-size:20px;width:100%;padding:12px;border:3px solid #7b57e8;border-radius:14px;user-select:text;-webkit-user-select:text}
+.btn{font:inherit;font-weight:bold;font-size:clamp(17px,3.4vw,22px);color:#fff;background:linear-gradient(#5fd66b,#2fb04a);border:0;border-radius:18px;padding:12px 24px;margin:6px 4px;cursor:pointer;box-shadow:0 5px 0 #1b7a30}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0}
+.btn.b{background:linear-gradient(#5fb8ff,#2f8be8);box-shadow:0 5px 0 #1c5fa8}
+.btn.o{background:linear-gradient(#ff8a4d,#ff5a3a);box-shadow:0 5px 0 #b83a22}
+.btn:disabled{background:#c9c9d6;box-shadow:0 5px 0 #9a9aab;cursor:not-allowed}
+.rules{font-size:17px;line-height:1.55;background:#fff6c9;border-radius:16px;padding:10px 16px}
+.err{color:#d6322a;font-weight:bold;min-height:24px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:bold;font-size:16px}
+.top span{background:#eef;border-radius:12px;padding:4px 12px}
+.q{font-size:clamp(20px,4vw,28px);font-weight:bold;margin:12px 0;line-height:1.4}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:clamp(18px,3.6vw,24px);background:#f6f4ff;border:4px solid #c9bfff;border-radius:18px;padding:12px 16px;margin:8px 0;cursor:pointer;color:#2d2a5a}
+.opt b{display:inline-grid;place-items:center;min-width:40px;height:40px;border-radius:50%;background:#7b57e8;color:#fff}
+.opt.on{background:#ffe9a8;border-color:#ff9a1f}.opt.on b{background:#ff9a1f}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.nav button{font:inherit;font-weight:bold;font-size:18px;height:46px;border-radius:12px;border:3px solid #c9bfff;background:#fff;cursor:pointer;color:#2d2a5a}
+.nav button.done{background:#c9f5d2;border-color:#2fb04a}
+.nav button.cur{outline:4px solid #e8456f}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap}
+.score{font-size:clamp(60px,16vw,110px);font-weight:bold;color:#e8456f;line-height:1}
+.fb{background:#eaffee;border:3px solid #2fb04a;border-radius:16px;padding:12px 16px;font-size:18px;line-height:1.5;margin:8px 0}
+.rv{border-left:8px solid #2fb04a;background:#f4fff6;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:17px;line-height:1.5}
+.rv.x{border-color:#e8456f;background:#fff3f6}
+#ov{position:fixed;inset:0;background:rgba(200,20,20,.96);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:99;animation:bl 0.6s infinite alternate}
+@keyframes bl{to{background:rgba(120,0,0,.97)}}
+#ov h1{color:#fff;font-size:clamp(32px,8vw,64px)}#ov p{font-size:clamp(18px,4vw,28px)}
+@media(prefers-reduced-motion:reduce){#ov{animation:none}}
+</style></head><body>
+<div id="ov" role="alert"><h1>🚨 KAMU KELUAR DARI UJIAN! 🚨</h1><p>Ayo kembali mengerjakan soal. Jangan membuka aplikasi atau halaman lain ya!</p><button class="btn o" onclick="back()">KEMBALI MENGERJAKAN</button></div>
+<div id="app"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L='ABCD';
+const Q=[
+['Bilangan 47 terdiri dari ...',['4 puluhan dan 7 satuan','7 puluhan dan 4 satuan','4 puluhan dan 0 satuan','0 puluhan dan 7 satuan'],0,'47 = 4 puluhan (40) + 7 satuan (7).',0],
+['Dina memiliki 2 ikat lidi (satu ikat berisi 10 lidi) dan 3 lidi lepas. Banyak lidi Dina ada ...',['5','32','23','25'],2,'2 ikat = 20 lidi, ditambah 3 lidi lepas = 23.',0],
+['32 + 25 = ...',['47','57','55','67'],1,'Satuan: 2 + 5 = 7. Puluhan: 3 + 2 = 5. Jadi 57.',1],
+['41 + 36 = ...',['67','75','87','77'],3,'Satuan: 1 + 6 = 7. Puluhan: 4 + 3 = 7. Jadi 77.',1],
+['52 + 17 = ...',['69','59','79','61'],0,'Satuan: 2 + 7 = 9. Puluhan: 5 + 1 = 6. Jadi 69.',1],
+['Ibu memetik 35 mangga dan kakak memetik 12 mangga. Jumlah mangga semuanya ada ...',['43','46','47','57'],2,'35 + 12: satuan 5 + 2 = 7, puluhan 3 + 1 = 4. Jadi 47.',1],
+['Pada 28 + 15, satuannya 8 + 5 = 13. Cara yang benar adalah ...',['tulis 1 di kolom satuan, simpan 3','tulis 3 di kolom satuan, simpan 1 ke kolom puluhan','tulis 13 di kolom satuan, simpan 0','tulis 3 di kolom satuan, simpan 3'],1,'13 satuan = 1 puluhan + 3 satuan. Tulis 3 di satuan, simpan 1 ke puluhan.',2],
+['28 + 15 = ...',['33','42','53','43'],3,'Satuan 8 + 5 = 13: tulis 3, simpan 1. Puluhan 2 + 1 + 1 = 4. Jadi 43.',2],
+['37 + 26 = ...',['63','53','62','73'],0,'Satuan 7 + 6 = 13: tulis 3, simpan 1. Puluhan 3 + 2 + 1 = 6. Jadi 63.',2],
+['46 + 18 = ...',['54','63','64','74'],2,'Satuan 6 + 8 = 14: tulis 4, simpan 1. Puluhan 4 + 1 + 1 = 6. Jadi 64.',2],
+['19 + 25 = ...',['34','44','54','43'],1,'Satuan 9 + 5 = 14: tulis 4, simpan 1. Puluhan 1 + 2 + 1 = 4. Jadi 44.',2],
+['58 + 17 = ...',['65','74','85','75'],3,'Satuan 8 + 7 = 15: tulis 5, simpan 1. Puluhan 5 + 1 + 1 = 7. Jadi 75.',2],
+['Bimo punya 45 kelereng. Lalu ia diberi 27 kelereng oleh temannya. Kelereng Bimo sekarang ada ...',['72','62','71','82'],0,'45 + 27: satuan 5 + 7 = 12 (tulis 2, simpan 1), puluhan 4 + 2 + 1 = 7. Jadi 72.',3],
+['Di warung, pisang harganya Rp25 dan jeruk harganya Rp27. Jika Dika membeli keduanya, ia harus membayar ...',['Rp42','Rp51','Rp52','Rp62'],2,'25 + 27: satuan 5 + 7 = 12 (tulis 2, simpan 1), puluhan 2 + 2 + 1 = 5. Jadi Rp52.',3],
+['Pada 28 + 15, satuan berjumlah 13 sehingga angka 1 disimpan ke kolom puluhan. Alasannya adalah ...',['angka 1 selalu harus dipindah ke kolom puluhan','13 satuan sama dengan 1 puluhan dan 3 satuan','supaya hasil penjumlahannya menjadi lebih besar','karena kolom satuan hanya boleh diisi angka 1'],1,'Kolom satuan hanya memuat 0 sampai 9. 13 satuan dibuat menjadi 1 puluhan dan 3 satuan.',2]];
+const TP=['Nilai tempat (satuan dan puluhan)','Penjumlahan tanpa menyimpan','Penjumlahan dengan menyimpan','Soal cerita dan jual beli'];
+const FB=[
+'Ingat: 1 ikat = 1 puluhan (10), lidi lepas = satuan. Coba peragakan lagi dengan lidi atau kerikil.',
+'Jumlahkan satuan dulu, lalu puluhan. Susun angka lurus ke bawah supaya kolomnya tidak tertukar.',
+'Kalau satuan 10 atau lebih, tulis angka satuannya dan simpan 1 ke kolom puluhan. Latihan Level 3 pada game akan membantu.',
+'Baca soal pelan-pelan, cari dua bilangan yang ditambah, lalu susun ke bawah seperti biasa.'];
+const S={scr:'in',nm:'',kl:'',i:0,ans:Array(15).fill(-1),viol:0,away:false,fs:false,rc:false};
+let AC,osc,lfo,gn;
+function siren(on){
+ try{
+  if(on){AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();if(osc)return;
+   osc=AC.createOscillator();lfo=AC.createOscillator();gn=AC.createGain();const lg=AC.createGain();
+   osc.type='sawtooth';osc.frequency.value=800;lfo.frequency.value=1.6;lg.gain.value=320;gn.gain.value=.5;
+   lfo.connect(lg);lg.connect(osc.frequency);osc.connect(gn);gn.connect(AC.destination);osc.start();lfo.start();
+  }else if(osc){osc.stop();lfo.stop();osc=lfo=null}
+ }catch(e){}
+}
+function leave(){
+ if(S.scr!='ex'||S.away)return;
+ S.away=true;S.viol++;siren(true);$('#ov').style.display='flex';
+}
+function back(){
+ siren(false);S.away=false;$('#ov').style.display='none';
+ try{if(!document.fullscreenElement&&S.fs)document.documentElement.requestFullscreen()}catch(e){}
+ paint();
+}
+const $=s=>document.querySelector(s);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+window.addEventListener('blur',()=>{if(S.scr=='ex'){setTimeout(()=>{if(!document.hasFocus()||document.hidden)leave()},250)}});
+document.addEventListener('fullscreenchange',()=>{if(S.fs&&!document.fullscreenElement&&S.scr=='ex')leave()});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>{if(S.scr=='ex')e.preventDefault()});
+window.addEventListener('beforeunload',e=>{if(S.scr=='ex'){e.preventDefault();e.returnValue=''}});
+function begin(){
+ const n=$('#nm').value.trim(),k=$('#kl').value.trim();
+ if(!n||!k){$('#er').textContent='Isi nama dan kelas dulu ya!';return}
+ S.nm=n;S.kl=k;S.i=0;S.ans=Array(15).fill(-1);S.viol=0;S.away=false;S.rc=false;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+ try{const p=document.documentElement.requestFullscreen();S.fs=true;if(p&&p.catch)p.catch(()=>{S.fs=false})}catch(e){S.fs=false}
+ S.scr='ex';paint();
+}
+function pick(j){S.ans[S.i]=j;paint()}
+function go(i){S.rc=false;S.i=Math.max(0,Math.min(14,i));paint()}
+function doReset(){S.ans=Array(15).fill(-1);S.i=0;S.rc=false;paint();scrollTo(0,0)}
+function finish(){
+ if(S.ans.includes(-1))return;
+ S.scr='rs';siren(false);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}S.fs=false;paint();scrollTo(0,0);
+}
+function paint(){
+ const A=$('#app');let h='';
+ if(S.scr=='in')h=`<div class=card><h1>📝 Ulangan Harian</h1><div class="c sub">Matematika Kelas 2 · Penjumlahan Bersusun</div><label for=nm>Nama</label><input id=nm maxlength=40 placeholder="Tulis namamu" value="${esc(S.nm)}" autocomplete=off><label for=kl>Kelas</label><input id=kl maxlength=10 placeholder="Contoh: 2" value="${esc(S.kl)}" autocomplete=off><div class=err id=er></div><div class=rules><b>Aturan ujian:</b><br>1. Ada 15 soal pilihan ganda.<br>2. Pilih satu jawaban, boleh diganti sebelum selesai.<br>3. Tombol <b>SELESAI</b> menyala setelah semua soal dijawab.<br>4. Jangan keluar dari halaman ini. Kalau keluar, <b>sirine akan berbunyi</b> dan guru akan tahu.</div><div class=c><button class=btn onclick="begin()">▶ MULAI UJIAN</button></div></div>`;
+ else if(S.scr=='ex'){
+  const q=Q[S.i],done=S.ans.filter(x=>x>=0).length;
+  h=`<div class=card><div class=top><span>👤 ${esc(S.nm)} · Kelas ${esc(S.kl)}</span><span>Soal ${S.i+1} dari 15</span><span>Terjawab ${done}/15</span></div>
+  <div class=q>${S.i+1}. ${q[0]}</div>${q[1].map((o,j)=>`<button class="opt ${S.ans[S.i]==j?'on':''}" onclick="pick(${j})"><b>${L[j]}</b>${o}</button>`).join('')}
+  <div class=row><button class="btn b" onclick="go(${S.i-1})" ${S.i==0?'disabled':''}>◀ Sebelumnya</button><button class="btn b" onclick="go(${S.i+1})" ${S.i==14?'disabled':''}>Berikutnya ▶</button></div>${S.rc?`<div class=fb style="background:#fff3f6;border-color:#e8456f"><b>Yakin mau mulai ulang?</b> Semua jawabanmu akan dihapus.<br><button class="btn o" onclick="doReset()">Ya, Mulai Ulang</button><button class="btn b" onclick="S.rc=false;paint()">Batal</button></div>`:`<div class=c><button class="btn o" onclick="S.rc=true;paint()">🔄 RESET: ULANGI DARI AWAL</button></div>`}</div>
+  <div class=card><h2>Navigasi Soal</h2><div class=nav>${Q.map((_,k)=>`<button class="${S.ans[k]>=0?'done':''} ${k==S.i?'cur':''}" onclick="go(${k})" aria-label="Soal ${k+1}">${k+1}</button>`).join('')}</div><p class=sub>Hijau = sudah dijawab. Kotak berwarna merah muda = soal sekarang.</p>
+  <div class=c><button class=btn onclick="finish()" ${done<15?'disabled':''}>✔ SELESAI${done<15?` (sisa ${15-done} soal)`:''}</button></div></div>`;
+ }else{
+  const ben=S.ans.filter((a,k)=>a==Q[k][2]).length,nil=Math.round(ben/15*100);
+  const pr=nil>=90?['Luar biasa! Kamu Bintang Matematika! ⭐','Pertahankan ya. Coba bantu temanmu yang masih belajar.']:nil>=75?['Hebat! Kamu Jago Berhitung! 👏','Sedikit lagi sempurna. Periksa soal yang masih salah di bawah.']:nil>=60?['Bagus, kamu Pejuang Angka! 💪','Terus berlatih. Pelajari pembahasan soal yang salah.']:['Tidak apa-apa, kamu Calon Juara! 🌱','Ayo berlatih lagi dengan game Petualangan Dunia Angka dan alat peraga lidi.'];
+  const g=TP.map((t,gi)=>{const ix=Q.map((q,k)=>k).filter(k=>Q[k][4]==gi),b=ix.filter(k=>S.ans[k]==Q[k][2]).length;return `<div class=fb><b>${t}:</b> benar ${b} dari ${ix.length}. ${b==ix.length?'Sudah paham, pertahankan! 🎉':FB[gi]}</div>`}).join('');
+  h=`<div class="card c"><h1>🎉 Hasil Ulangan</h1><div class=sub>${esc(S.nm)} · Kelas ${esc(S.kl)}</div><div class=score>${nil}</div><h2>${pr[0]}</h2><p class=sub>Benar ${ben} · Salah ${15-ben} dari 15 soal</p><p>${pr[1]}</p><p class=sub>Jumlah keluar dari ujian: ${S.viol} kali${S.viol?' (dicatat untuk guru)':' (tidak ada, bagus! 👍)'}</p></div>
+  <div class=card><h2>Umpan Balik Per Materi</h2>${g}</div>
+  <div class=card><h2>Pembahasan Soal</h2>${Q.map((q,k)=>{const ok=S.ans[k]==q[2];return `<div class="rv ${ok?'':'x'}"><b>${k+1}. ${ok?'✅ Benar':'❌ Salah'}</b> · Jawabanmu: ${L[S.ans[k]]}. ${q[1][S.ans[k]]}${ok?'':`<br>Jawaban benar: <b>${L[q[2]]}. ${q[1][q[2]]}</b>`}<br>💡 ${q[3]}</div>`}).join('')}</div>
+  <div class=c><button class=btn onclick="S.scr='in';S.nm='';S.kl='';paint()">🔁 Siswa Berikutnya</button></div>`;
+ }
+ A.innerHTML=h;
+}
+paint();
+</script></body></html>
